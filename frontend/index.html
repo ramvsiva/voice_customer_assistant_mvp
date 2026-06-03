@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Local Voice Customer Assistant MVP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Local Voice Customer Assistant</h1>
+        <p class="subtitle">English voice-based customer support MVP</p>
+
+        <section class="controls">
+            <button id="startButton">Start Speaking</button>
+            <button id="stopButton">Stop</button>
+        </section>
+
+        <section class="card">
+            <h2>Transcript</h2>
+            <p id="transcript">Your spoken question will appear here.</p>
+        </section>
+
+        <section class="card">
+            <h2>Assistant Answer</h2>
+            <p id="answer">The assistant response will appear here.</p>
+        </section>
+
+        <section class="examples">
+            <h2>Try saying:</h2>
+            <ul>
+                <li>How can I report water damage?</li>
+                <li>How do I create a maintenance request?</li>
+                <li>What information should I include in a service ticket?</li>
+                <li>How can I update my contact details?</li>
+                <li>Can you summarize my issue?</li>
+            </ul>
+        </section>
+
+        <p id="status" class="status">Ready.</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
