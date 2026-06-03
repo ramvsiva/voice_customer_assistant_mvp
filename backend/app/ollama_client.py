@@ -3,7 +3,7 @@ from app.prompts import SYSTEM_PROMPT
 
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "llama3.2"
+MODEL_NAME = "llama3.2:3b"
 
 
 def ask_local_llm(user_message: str) -> str:
@@ -21,7 +21,8 @@ Assistant answer:
         "prompt": prompt,
         "stream": False,
         "options": {
-            "temperature": 0.3
+            "temperature": 0.1,
+            "top_p": 0.8
         }
     }
 

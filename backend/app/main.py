@@ -33,7 +33,19 @@ def chat(request: ChatRequest):
     if not user_message:
         assistant_response = "Please say your question again."
     else:
-        assistant_response = ask_local_llm(user_message)
+        normalized_message = user_message.lower().strip()
+
+        if normalized_message in ["thank you", "thanks", "thank you very much", "thanks a lot"]:
+            assistant_response = "You're welcome. Is there anything else I can help you with today?"
+
+        elif normalized_message in ["bye", "goodbye", "see you", "see you later"]:
+            assistant_response = "Goodbye. Have a nice day."
+
+        elif normalized_message in ["hello", "hi", "hey"]:
+            assistant_response = "Hello. How can I help you today?"
+
+        else:
+            assistant_response = ask_local_llm(user_message)
 
     save_conversation(
         session_id=request.session_id or "demo-session",
